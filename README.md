@@ -103,8 +103,8 @@ bunker_service_sites:
 - A read-only mount inside `/etc/nginx` makes the scheduler's config push fail.
 - The Nextcloud site needs the CRS plugin `nextcloud-rule-exclusions`, or CRS
   blocks WebDAV verbs and large uploads. Pin its version in the site's options;
-  nothing updates it. A client that gets 429 needs its path
-  in the site's `limit_req_urls`.
+  nothing updates it. A client that gets 429 needs its path in the site's
+  `limit_req_urls`.
 - The Nextcloud site counts no 404 as bad behaviour, because Nextcloud answers
   404 to normal requests. Its threshold is 25, because a DAV client gets one
   401 per collection before it authenticates.
@@ -116,8 +116,8 @@ bunker_service_sites:
 
 ## Dashboard and alerts
 
-The dashboard follows `home-server-monitoring/CONTRIBUTING.md`, "Dashboards". Every
-Loki query that reads a line with a client address extracts it as `ip`. A
+The dashboard follows `home-server-monitoring/CONTRIBUTING.md`, "Dashboards".
+Every Loki query that reads a line with a client address extracts it as `ip`. A
 filter on `ip`, in the Filter field or with "Filter for value" in a table,
 narrows the whole dashboard to one client. It then shows the requests, bans,
 denials, errors and ModSecurity matches of that client.
