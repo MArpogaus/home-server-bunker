@@ -59,7 +59,7 @@ bunker_service_sites:
     options:
       MAX_CLIENT_SIZE: 15G
     limit_req_urls:
-      - {url: /remote.php/, rate: 8r/s}
+      - {url: ^/remote\.php/, rate: 8r/s}
 ```
 
 - Every key names a service of `base_setup_services` with a `port`; the
@@ -70,6 +70,8 @@ bunker_service_sites:
   can carry any BunkerWeb setting. BunkerWeb ignores a key that it does not
   know. The deploy asserts upper-case keys, values without a newline or `=`,
   and no option that sets a key the role keeps.
+- BunkerWeb tries the `url` patterns in no fixed order, so no two may match one
+  URL.
 - The deploy refuses a hostname that appears twice. Such a site loses its
   settings.
 - `LIMIT_REQ_RATE`, `USE_MODSECURITY` and the geo allowlist are global. A site
@@ -100,7 +102,8 @@ bunker_service_sites:
 - `DISABLE_DEFAULT_SERVER=yes` drops a request whose SNI matches no site.
 - A read-only mount inside `/etc/nginx` makes the scheduler's config push fail.
 - The Nextcloud site needs the CRS plugin `nextcloud-rule-exclusions`, or CRS
-  blocks WebDAV verbs and large uploads. A client that gets 429 needs its path
+  blocks WebDAV verbs and large uploads. Pin its version in the site's options;
+  nothing updates it. A client that gets 429 needs its path
   in the site's `limit_req_urls`.
 - The Nextcloud site counts no 404 as bad behaviour, because Nextcloud answers
   404 to normal requests. Its threshold is 25, because a DAV client gets one
