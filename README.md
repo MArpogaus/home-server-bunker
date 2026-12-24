@@ -113,7 +113,7 @@ bunker_service_sites:
 
 ## Dashboard and alerts
 
-The dashboard follows `home-server-monitoring/README.md`, "Dashboards". Every
+The dashboard follows `home-server-monitoring/CONTRIBUTING.md`, "Dashboards". Every
 Loki query that reads a line with a client address extracts it as `ip`. A
 filter on `ip`, in the Filter field or with "Filter for value" in a table,
 narrows the whole dashboard to one client. It then shows the requests, bans,
