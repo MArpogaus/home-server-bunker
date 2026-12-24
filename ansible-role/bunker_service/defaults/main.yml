@@ -1,6 +1,6 @@
 ---
-bunker_service_nginx_image: "docker.io/bunkerity/bunkerweb:1.6.20"
-bunker_service_scheduler_image: "docker.io/bunkerity/bunkerweb-scheduler:1.6.20"
+bunker_service_nginx_image: "docker.io/bunkerity/bunkerweb:1.6.20@sha256:c618d7ee1258aa444c547b7dd25602eda93ed744c6f549d59435db75f3f2f397"
+bunker_service_scheduler_image: "docker.io/bunkerity/bunkerweb-scheduler:1.6.20@sha256:b86563543d4e56c3f24f113bc61d67922d15fc4dd5acbb32c963bb8f391951fe"
 
 bunker_service_sites: {}
 
